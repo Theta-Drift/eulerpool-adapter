@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: eulerpool-adapter
+  profiles:
+    default: no-db
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: no-db
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+  flyway:
+    enabled: false
+  ai:
+    model:
+      embedding: none
+    vectorstore:
+      type: none
