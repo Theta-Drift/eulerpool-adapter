@@ -1,22 +1,58 @@
 spring:
   application:
     name: eulerpool-adapter
-  profiles:
-    default: no-db
+  http:
+    clients:
+      connect-timeout: 5s
+      read-timeout: 15s
+      redirects: dont-follow
+  mvc:
+    problemdetails:
+      enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  ai:
+    mcp:
+      server:
+        name: eulerpool-adapter
+        protocol: STREAMABLE
+
+server:
+  address: 127.0.0.1
+  port: 5001
+
+eulerpool:
+  base-url: https://api.eulerpool.com/api/1
+  api-key: ${EULERPOOL_API_KEY:}
 
 ---
 
 spring:
   config:
     activate:
-      on-profile: no-db
+      on-profile: "!postgres"
   autoconfigure:
     exclude:
       - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
   flyway:
     enabled: false
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: stdio
+  main:
+    banner-mode: off
+    web-application-type: none
   ai:
-    model:
-      embedding: none
-    vectorstore:
-      type: none
+    mcp:
+      server:
+        stdio: true
+
+logging:
+  console:
+    enabled: false
