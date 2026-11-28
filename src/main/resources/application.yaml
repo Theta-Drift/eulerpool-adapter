@@ -1,6 +1,10 @@
 spring:
   application:
     name: eulerpool-adapter
+  data:
+    web:
+      pageable:
+        serialization-mode: via-dto
   http:
     clients:
       connect-timeout: 5s
@@ -9,6 +13,9 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  jackson:
+    deserialization:
+      use-big-decimal-for-floats: true
   jpa:
     open-in-view: false
     hibernate:
@@ -26,18 +33,6 @@ server:
 eulerpool:
   base-url: https://api.eulerpool.com/api/1
   api-key: ${EULERPOOL_API_KEY:}
-
----
-
-spring:
-  config:
-    activate:
-      on-profile: "!postgres"
-  autoconfigure:
-    exclude:
-      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
-  flyway:
-    enabled: false
 
 ---
 
