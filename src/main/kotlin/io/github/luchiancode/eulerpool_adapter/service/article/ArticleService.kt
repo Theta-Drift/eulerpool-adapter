@@ -1,4 +1,4 @@
-package io.github.luchiancode.eulerpool_adapter.service
+package io.github.luchiancode.eulerpool_adapter.service.article
 
 import io.github.luchiancode.eulerpool_adapter.db.entities.Article
 import io.github.luchiancode.eulerpool_adapter.db.repositories.ArticleRepository
@@ -13,13 +13,15 @@ import org.springframework.stereotype.Service
 @Service
 internal class ArticleService(
     private val articleClient: ArticleClient,
+    private val rssFeedParser: RssFeedParser,
     private val articleRepository: ArticleRepository,
 ) {
     private val logger = LoggerFactory.getLogger(javaClass)
 
     fun getLatestArticles(limit: Int): List<Article> {
         val fetchedAt = Instant.now()
-        val articles = articleClient.getLatestArticles()
+        val xml = articleClient.getLatestArticlesFeed()
+        val articles = xml?.let(rssFeedParser::parseArticles).orEmpty()
             .mapNotNull { it.toArticle(fetchedAt) }
             .distinctBy { it.guid to it.pubDate }
             .sortedByDescending { it.pubDate }

@@ -3,7 +3,7 @@ package io.github.luchiancode.eulerpool_adapter.api.mcp
 import io.github.luchiancode.eulerpool_adapter.api.TICKER_PATTERN
 import io.github.luchiancode.eulerpool_adapter.api.normalizeQuoteSymbols
 import io.github.luchiancode.eulerpool_adapter.api.normalizeSymbol
-import io.github.luchiancode.eulerpool_adapter.service.ArticleService
+import io.github.luchiancode.eulerpool_adapter.service.article.ArticleService
 import io.github.luchiancode.eulerpool_adapter.service.FundamentalsService
 import jakarta.validation.constraints.Max
 import jakarta.validation.constraints.Min
