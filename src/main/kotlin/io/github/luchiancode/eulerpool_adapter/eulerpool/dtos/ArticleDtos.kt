@@ -1,10 +1,10 @@
 package io.github.luchiancode.eulerpool_adapter.eulerpool.dtos
 
-internal data class MarketNewsDto(
-    val items: List<MarketNewsItemDto>? = null,
+internal data class ArticleDto(
+    val items: List<ArticleItemDto>? = null,
 )
 
-internal data class MarketNewsItemDto(
+internal data class ArticleItemDto(
     val title: String? = null,
     val text: String? = null,
     val publisher: String? = null,
@@ -14,7 +14,7 @@ internal data class MarketNewsItemDto(
     val image: String? = null,
 )
 
-internal data class NewsArticleDto(
+internal data class TickerArticleDto(
     val headline: String? = null,
     val summary: String? = null,
     val source: String? = null,
@@ -23,3 +23,13 @@ internal data class NewsArticleDto(
     val category: String? = null,
     val image: String? = null,
 )
+
+internal data class RssArticleDto(
+    val guid: String? = null,
+    val pubDate: String? = null,
+    val title: String? = null,
+    val description: String? = null,
+    val link: String? = null,
+    val category: String? = null,
+)
+

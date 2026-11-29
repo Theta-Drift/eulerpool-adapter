@@ -2,7 +2,7 @@ package io.github.luchiancode.eulerpool_adapter.api.rest
 
 import io.github.luchiancode.eulerpool_adapter.api.TICKER_PATTERN
 import io.github.luchiancode.eulerpool_adapter.api.normalizeSymbol
-import io.github.luchiancode.eulerpool_adapter.eulerpool.client.NewsClient
+import io.github.luchiancode.eulerpool_adapter.service.ArticleService
 import jakarta.validation.constraints.Max
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.Pattern
@@ -12,14 +12,20 @@ import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
-internal class NewsController(private val newsClient: NewsClient) {
-    @GetMapping("/news")
-    fun marketNews(
+internal class ArticleController(private val articleService: ArticleService) {
+    @GetMapping("/articles")
+    fun marketArticles(
         @RequestParam(defaultValue = "25") @Min(1) @Max(1000) limit: Int,
-    ) = newsClient.getMarketNews(limit)
+    ) = articleService.getArticles(limit)
 
-    @GetMapping("/tickers/{symbol}/news")
-    fun tickerNews(
+    @GetMapping("/articles/latest")
+    fun latestArticles(
+        @RequestParam(defaultValue = "1") @Min(1) @Max(5) limit: Int,
+    ) = articleService.getLatestArticles(limit)
+
+    @GetMapping("/tickers/{symbol}/articles")
+    fun tickerArticles(
         @PathVariable @Pattern(regexp = TICKER_PATTERN) symbol: String,
-    ) = newsClient.getTickerNews(normalizeSymbol(symbol))
+    ) = articleService.getArticlesForTicker(normalizeSymbol(symbol))
 }
+
