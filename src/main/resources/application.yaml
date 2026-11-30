@@ -26,6 +26,10 @@ spring:
         name: eulerpool-adapter
         protocol: STREAMABLE
 
+  grpc:
+    server:
+      port: 9090
+
 server:
   address: 127.0.0.1
   port: 5001
