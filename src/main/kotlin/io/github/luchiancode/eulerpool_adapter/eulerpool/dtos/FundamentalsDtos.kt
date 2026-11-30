@@ -1,11 +1,21 @@
 package io.github.luchiancode.eulerpool_adapter.eulerpool.dtos
 
+import com.fasterxml.jackson.annotation.JsonProperty
 import java.math.BigDecimal
+import java.time.Instant
+import java.time.LocalDate
 
-internal data class QuoteDto(val price: BigDecimal?)
+internal data class QuoteDto(
+    val ticker: String? = null,
+    val timestamp: Long? = null,
+    val price: BigDecimal? = null,
+)
 
 internal data class FinancialRatiosDto(
-    val priceToEarnings: BigDecimal? = null,
+    val ticker: String? = null,
+    @param:JsonProperty("as_of") val asOf: LocalDate? = null,
+    @param:JsonProperty("updated_at") val updatedAt: Instant? = null,
+    val data: List<Map<String, String?>>? = null,
 )
 
 internal data class EulerpoolPageDto<T>(

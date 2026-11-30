@@ -10,6 +10,7 @@ import io.github.luchiancode.eulerpool_adapter.db.repositories.RatioRepository
 import io.github.luchiancode.eulerpool_adapter.eulerpool.client.FundamentalsClient
 import io.github.luchiancode.eulerpool_adapter.mappers.toInstrument
 import io.github.luchiancode.eulerpool_adapter.mappers.toPage
+import io.github.luchiancode.eulerpool_adapter.mappers.toRatio
 import java.time.Duration
 import java.time.Instant
 import org.slf4j.LoggerFactory
@@ -44,7 +45,8 @@ internal class FundamentalsService(
         val missing = symbols.filterNot(quotes::containsKey)
         if (missing.isNotEmpty()) {
             val fetched = fundamentalsClient.getQuotes(missing.joinToString(","))
-                .mapValues { (symbol, quote) -> Quote(symbol, quote.price, startedAt) }
+                ?.mapValues { (symbol, quote) -> Quote(symbol, quote.price, startedAt) }
+                .orEmpty()
             quotes.putAll(fetched)
             try {
                 quoteRepository.saveAll(fetched.values)
@@ -68,7 +70,7 @@ internal class FundamentalsService(
         }
 
         val fetched = fundamentalsClient.getRatios(symbol)
-            ?.let { Ratio(symbol, it.priceToEarnings, startedAt) }
+            ?.toRatio(symbol, startedAt)
             ?: return null
         return try {
             ratioRepository.save(fetched)

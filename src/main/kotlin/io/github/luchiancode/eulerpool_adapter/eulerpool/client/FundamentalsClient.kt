@@ -9,7 +9,6 @@ import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.stereotype.Component
 import org.springframework.web.client.RestClient
 import org.springframework.web.client.body
-import tools.jackson.databind.node.ObjectNode
 
 @Component
 internal class FundamentalsClient(
@@ -22,13 +21,8 @@ internal class FundamentalsClient(
         const val ETFS = "/etf/list/{start}/{end}"
     }
 
-    fun getQuotes(symbols: String): Map<String, QuoteDto> {
-        val quotes = restClient.get().uri(QUOTES, symbols).retrieve().body(ObjectNode::class.java) ?: return emptyMap()
-        return quotes.properties().associate { (symbol, value) ->
-            val price = if (value.isNumber) value else value.path("price")
-            symbol to QuoteDto(price.takeIf { it.isNumber }?.decimalValue())
-        }
-    }
+    fun getQuotes(symbols: String): Map<String, QuoteDto>? =
+        restClient.get().uri(QUOTES, symbols).retrieve().body<Map<String, QuoteDto>>()
 
     fun getRatios(symbol: String): FinancialRatiosDto? =
         restClient.get().uri(RATIOS, symbol).retrieve().body(FinancialRatiosDto::class.java)
