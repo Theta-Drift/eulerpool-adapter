@@ -20,7 +20,7 @@ internal class ArticleController(private val articleService: ArticleService) {
 
     @GetMapping("/articles/latest")
     fun latestArticles(
-        @RequestParam(defaultValue = "1") @Min(1) @Max(5) limit: Int,
+        @RequestParam(defaultValue = "1") @Min(1) @Max(20) limit: Int,
     ) = articleService.getLatestArticles(limit)
 
     @GetMapping("/tickers/{symbol}/articles")

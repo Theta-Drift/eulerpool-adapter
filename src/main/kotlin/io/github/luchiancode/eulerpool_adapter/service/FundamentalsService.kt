@@ -80,6 +80,9 @@ internal class FundamentalsService(
         }
     }
 
+    fun getInstruments(page: Int, size: Int): Page<Instrument> =
+        instrumentRepository.findAllByOrderByIdentifierAsc(PageRequest.of(page, size))
+
     fun getInstruments(assetClass: AssetClass, page: Int, size: Int, refresh: Boolean): Page<Instrument>? {
         val pageable = PageRequest.of(page, size)
         if (!refresh) return instrumentRepository.findByAssetClassOrderByIdentifierAsc(assetClass, pageable)

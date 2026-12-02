@@ -15,10 +15,10 @@ internal class ArticleGrpcService(
 ) : ArticleServiceGrpc.ArticleServiceImplBase() {
 
     override fun getLatestArticles(request: LatestArticlesRequest, responseObserver: StreamObserver<LatestArticlesResponse>) {
-        val limit = request.limit.coerceIn(1, 5)
+        val limit = request.limit.coerceIn(1, 20)
         val articles = articleService.getLatestArticles(limit).map { article ->
             Article.newBuilder()
-                .setGuid(article.guid)
+                .setId(article.id ?: 0L)
                 .setTitle(article.title)
                 .setDescription(article.description)
                 .setLink(article.link ?: "")

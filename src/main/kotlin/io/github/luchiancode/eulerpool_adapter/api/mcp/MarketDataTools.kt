@@ -28,6 +28,11 @@ internal class MarketDataTools(
         @McpToolParam(description = "Ticker symbols") @Size(min = 1, max = 20) symbols: List<@NotNull @Pattern(regexp = TICKER_PATTERN) String>,
     ): String = text(fundamentalsService.getQuotes(normalizeQuoteSymbols(symbols)))
 
+    @McpTool(name = "get_ratios", description = "Get Eulerpool financial ratios for a ticker symbol.")
+    fun ratios(
+        @McpToolParam(description = "Stock ticker") @Pattern(regexp = TICKER_PATTERN) symbol: String,
+    ): String = text(fundamentalsService.getRatios(normalizeSymbol(symbol)))
+
     @McpTool(name = "get_articles", description = "Get general market articles from Eulerpool.")
     fun marketArticles(
         @McpToolParam(description = "Maximum articles, defaults to 25", required = false) @Min(1) @Max(1000) limit: Int?,
@@ -35,7 +40,7 @@ internal class MarketDataTools(
 
     @McpTool(name = "get_latest_articles", description = "Get the latest RSS articles from Eulerpool.")
     fun latestArticles(
-        @McpToolParam(description = "Maximum articles, defaults to 1", required = false) @Min(1) @Max(5) limit: Int?,
+        @McpToolParam(description = "Maximum articles, defaults to 1", required = false) @Min(1) @Max(20) limit: Int?,
     ): String = text(articleService.getLatestArticles(limit ?: 1))
 
     @McpTool(name = "get_articles_for_ticker", description = "Get Eulerpool articles mentioning a ticker.")

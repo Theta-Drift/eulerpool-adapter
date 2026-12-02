@@ -11,6 +11,8 @@ import org.springframework.data.repository.query.Param
 import org.springframework.transaction.annotation.Transactional
 
 internal interface InstrumentRepository : JpaRepository<Instrument, Long> {
+    fun findAllByOrderByIdentifierAsc(pageable: Pageable): Page<Instrument>
+
     fun findByAssetClassOrderByIdentifierAsc(assetClass: AssetClass, pageable: Pageable): Page<Instrument>
 
     @Modifying

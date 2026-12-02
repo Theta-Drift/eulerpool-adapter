@@ -1,6 +1,12 @@
 spring:
   application:
     name: eulerpool-adapter
+  config:
+    import: "optional:file:.env[.properties]"
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://127.0.0.1:3060/eulerpool_adapter}
+    username: ${SPRING_DATASOURCE_USERNAME:eulerpool_adapter}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
   data:
     web:
       pageable:

@@ -1,5 +1,5 @@
 plugins {
-    java
+    `java-library`
     id("com.google.protobuf") version "0.9.5"
     `maven-publish`
 }
