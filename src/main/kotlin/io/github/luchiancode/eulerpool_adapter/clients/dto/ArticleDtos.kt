@@ -1,0 +1,35 @@
+package io.github.luchiancode.eulerpool_adapter.clients.dto
+
+data class MarketArticlesDto(
+    val items: List<MarketArticleDto>? = null,
+)
+
+data class MarketArticleDto(
+    val title: String? = null,
+    val text: String? = null,
+    val publisher: String? = null,
+    val site: String? = null,
+    val url: String? = null,
+    val publishedDate: String? = null,
+    val image: String? = null,
+)
+
+data class TickerArticleDto(
+    val headline: String? = null,
+    val summary: String? = null,
+    val source: String? = null,
+    val url: String? = null,
+    val datetime: String? = null,
+    val category: String? = null,
+    val image: String? = null,
+)
+
+data class RssArticleDto(
+    val guid: String? = null,
+    val pubDate: String? = null,
+    val title: String? = null,
+    val description: String? = null,
+    val link: String? = null,
+    val category: String? = null,
+)
+
