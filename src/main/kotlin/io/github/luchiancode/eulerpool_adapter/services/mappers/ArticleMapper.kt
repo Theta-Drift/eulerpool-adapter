@@ -7,7 +7,7 @@ import java.time.format.DateTimeFormatter
 
 internal fun RssArticleDto.toArticle(): EPArticle? {
     return EPArticle(
-        guid = guid?.takeIf(String::isNotEmpty) ?: return null,
+        guid = listOf(guid, link, title).firstOrNull { !it.isNullOrEmpty() } ?: return null,
         pubDate = pubDate?.let {
             runCatching { ZonedDateTime.parse(it, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant() }.getOrNull()
         } ?: return null,

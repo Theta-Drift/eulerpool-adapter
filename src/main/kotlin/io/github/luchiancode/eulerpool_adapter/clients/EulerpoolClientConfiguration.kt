@@ -4,7 +4,6 @@ import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.core.env.Environment
 import org.springframework.http.HttpStatus
-import org.springframework.http.MediaType
 import org.springframework.web.client.RestClient
 import org.springframework.web.server.ResponseStatusException
 
@@ -16,10 +15,7 @@ internal class EulerpoolClientConfiguration {
         val apiKey = environment.getProperty("eulerpool.api-key", "")
         
         return builder.baseUrl(baseUrl)
-            .defaultHeaders {
-                if (apiKey.isNotBlank()) it.setBearerAuth(apiKey)
-                it.accept = listOf(MediaType.APPLICATION_JSON)
-            }
+            .defaultHeaders { if (apiKey.isNotBlank()) it.setBearerAuth(apiKey) }
             .defaultStatusHandler({ !it.is2xxSuccessful }) { _, response ->
                 val status = when (response.statusCode.value()) {
                     400, 422 -> HttpStatus.BAD_REQUEST
