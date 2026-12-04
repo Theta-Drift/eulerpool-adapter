@@ -5,25 +5,22 @@ import java.math.BigDecimal
 import java.time.Instant
 import java.time.LocalDate
 
-data class QuoteDto(
-    val ticker: String? = null,
-    val timestamp: Long? = null,
+internal data class QuoteDto(
     val price: BigDecimal? = null,
 )
 
-data class FinancialRatiosDto(
-    val ticker: String? = null,
+internal data class FinancialRatiosDto(
     @param:JsonProperty("as_of") val asOf: LocalDate? = null,
     @param:JsonProperty("updated_at") val updatedAt: Instant? = null,
     val data: List<Map<String, String?>>? = null,
 )
 
-data class EulerpoolPageDto<T>(
+internal data class EulerpoolPageDto<T>(
     val total: Long? = null,
     val results: List<T>? = null,
 )
 
-data class EquityInstrumentDto(
+internal data class EquityInstrumentDto(
     val isin: String? = null,
     val ticker: String? = null,
     val name: String? = null,

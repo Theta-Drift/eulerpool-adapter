@@ -1,7 +1,5 @@
 package io.github.luchiancode.eulerpool_adapter.domain
 
-import com.fasterxml.jackson.annotation.JsonIgnore
-
 enum class AssetClass {
     EQUITY,
     ETF,
@@ -15,6 +13,4 @@ data class EPInstrument(
     val name: String? = null,
     val sector: String? = null,
     val wkn: String? = null,
-    @get:JsonIgnore
-    val id: Long? = null,
 )

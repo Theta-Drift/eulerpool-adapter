@@ -24,7 +24,7 @@ data class TickerArticleDto(
     val image: String? = null,
 )
 
-data class RssArticleDto(
+internal data class RssArticleDto(
     val guid: String? = null,
     val pubDate: String? = null,
     val title: String? = null,

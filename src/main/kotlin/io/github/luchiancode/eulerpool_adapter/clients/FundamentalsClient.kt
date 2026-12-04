@@ -10,7 +10,7 @@ import org.springframework.web.client.RestClient
 import org.springframework.web.client.body
 
 @Component
-class FundamentalsClient(
+internal class FundamentalsClient(
     @param:Qualifier("eulerpoolClient") private val restClient: RestClient,
 ) {
     private companion object {

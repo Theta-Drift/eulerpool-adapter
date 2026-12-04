@@ -7,7 +7,7 @@ import javax.xml.stream.XMLStreamConstants
 import org.springframework.stereotype.Component
 
 @Component
-class RssFeedParser {
+internal class RssFeedParser {
     private companion object {
         val BLOCK_BREAK_REGEX = Regex("(?i)<br\\s*/?>|</(p|h[1-6]|div|li|blockquote|section|article|tr)>")
         val TAG_REGEX = Regex("<[^>]+>")
@@ -79,7 +79,7 @@ class RssFeedParser {
         return articles
     }
 
-    internal fun htmlToText(html: String): String = html
+    private fun htmlToText(html: String): String = html
         .replace(BLOCK_BREAK_REGEX, "\n")
         .replace(TAG_REGEX, "")
         .let(::decodeHtmlEntities)
